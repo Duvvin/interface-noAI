@@ -37,10 +37,12 @@ public class Payment {
 	}
 	
 	public void geraParcela() {
+		double parcela = this.genValue();
 		System.out.println("Parcelas: ");
 		for(int i=1; i<=months;i++) {
 			LocalDate nextDate = contract.getDate().plusMonths(i);
-			System.out.println("Data: " + nextDate.format(fmt) + " // Valor: R$ " + String.format(this.genValue().toString(), "%.2f%"));
+			
+			System.out.printf("Data: %s // Valor: R$ %.2f%n", nextDate.format(fmt), parcela);
 		}
 		
 	}
